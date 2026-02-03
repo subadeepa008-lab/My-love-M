@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffb3c6, #ffe6eb);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    animation: pop 0.8s ease;
+  }
+
+  @keyframes pop {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+  }
+
+  h1 {
+    color: #d6336c;
+  }
+
+  h2 {
+    color: #6c757d;
+    font-size: 18px;
+  }
+
+  button {
+    padding: 14px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+  }
+
+  #yes {
+    background: #ff4d6d;
+    color: white;
+  }
+
+  #yes:hover {
+    transform: scale(1.1);
+  }
+
+  #no {
+    background: #adb5bd;
+    position: absolute;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 24px;
+    animation: float 4s linear forwards;
+  }
+
+  @keyframes float {
+    from {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-600px);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h1>Will you be my Valentine? 💖</h1>
+  <h2>তুমি কি আমার Valentine হবে? 🥰</h2>
+
+  <button id="yes" onclick="yesClicked()">Yes ❤️</button>
+  <button id="no" onclick="moveNo()">No ❌</button>
+</div>
+
+<script>
+  let scale = 1;
+
+  function moveNo() {
+    const no = document.getElementById("no");
+    scale -= 0.1;
+    if (scale < 0.3) scale = 0.3;
+    no.style.transform = `scale(${scale})`;
+
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+
+    no.style.left = x + "px";
+    no.style.top = y + "px";
+  }
+
+  function yesClicked() {
+    document.body.innerHTML = `
+      <h1 style="color:#ff4d6d; text-align:center;">
+        Yayyy!! 💕😍<br><br>
+        You just made me the happiest person 💖<br>
+        I can’t wait to be your Valentine 🥰
+      </h1>
+    `;
+    createHearts();
+  }
+
+  function createHearts() {
+    for (let i = 0; i < 30; i++) {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.bottom = "0px";
+      heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(heart);
+    }
+  }
+</script>
+
+</body>
+</html>
